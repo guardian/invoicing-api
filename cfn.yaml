@@ -557,6 +557,8 @@ Resources:
       Action: lambda:invokeFunction
       FunctionName: !Sub invoicing-api-refund-${Stage}
       Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${InvoicingApi}/*/*/*
     DependsOn:
       - RefundLambda
       - RefundMethod
@@ -567,6 +569,8 @@ Resources:
       Action: lambda:invokeFunction
       FunctionName: !Sub invoicing-api-invoices-${Stage}
       Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${InvoicingApi}/*/*/*
     DependsOn:
       - InvoicesLambda
 
@@ -576,6 +580,8 @@ Resources:
       Action: lambda:invokeFunction
       FunctionName: !Sub invoicing-api-pdf-${Stage}
       Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${InvoicingApi}/*/*/*
     DependsOn:
       - PdfLambda
 
@@ -585,6 +591,8 @@ Resources:
       Action: lambda:invokeFunction
       FunctionName: !Sub invoicing-api-nextinvoicedate-${Stage}
       Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${InvoicingApi}/*/*/*
     DependsOn:
       - NextInvoiceDateLambda
 
@@ -594,6 +602,8 @@ Resources:
       Action: lambda:invokeFunction
       FunctionName: !Sub invoicing-api-preview-${Stage}
       Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${InvoicingApi}/*/*/*
     DependsOn:
       - PreviewLambda
 
@@ -646,6 +656,8 @@ Resources:
       Action: lambda:invokeFunction
       FunctionName: !Sub invoicing-api-refund-erroneous-payment-${Stage}
       Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${InvoicingApi}/*/*/*
     DependsOn:
       - RefundErroneousPaymentLambda
       - RefundErroneousPaymentMethod
